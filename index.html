@@ -1,0 +1,67 @@
+
+<!-- 
+   The DOCTYPE lets the browser know what you want it to do. In our case render HTML.
+
+   For further reading, mozilla provides very detailed documentation - such as what each tag does and what browsers support it.
+-->
+<!DOCTYPE html> 
+<html lang="en"> <!-- Set language to English, used for screenreaders and metadata -->
+<head>
+    <!-- meta tag to provide metadata 
+        In this case we're only setting the character encoding
+        UTF-8 https://developer.mozilla.org/en-US/docs/Glossary/UTF-8 
+
+        You can specifiy more data, but this is only really important for search engine optimization
+        https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta 
+    -->
+    <meta charset="UTF-8">
+    <title> Example Web Template </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container" id="mainLayout" title="Main Wrapper">
+        <h1> Main Title </h1>  
+        <p> This is an example paragraph! </p>
+
+        <!-- if we set the anchor target to _blank it opens in a new tab, we can use _self to specify the same tab -->
+        <a href="https://google.com" target="_blank"> Open Google (New Tab) </a><br>
+        <!-- lazy loading defers the loading until everyting else is loaded 
+            We can set the loading to 'eager' which is default and tells the website to load the image immediately
+
+            https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading
+             -->
+        <img src="sky.jpg" alt="Ocean Mountains and Sky" width="300" height="300" loading="lazy">
+
+        <ul>
+            <li> Unordered List Item A </li>
+            <li> Unordered List Item B </li>
+            <li><a href="https://youtube.com" target="_blank"> Link in a list! </a></li>
+        </ul>
+
+        <ol>
+            <li> Ordered List Item 1 </li>
+            <li> Ordered List Item 2 </li>
+        </ol>
+
+        <form action="/submit-data" method="POST">
+            <input type="text" name="username" placeholder="username" required>
+            <input type="password" name="passwd" placeholder="password">
+            <input type="submit" value="Log In" style="background-color: aquamarine; color: black;">
+
+            <!-- br adds a line break -->
+            <br>
+            <input type="radio" id="one" name="RadioButton" value="ONE">
+            <!-- using the 'for' tag, we can specifiy the id to associate the label with -->
+            <label for="one" id="labelOne"> Option One </label><br>
+            <input type="radio" id="two" name="RadioButton" value = "TWO">
+            <label for="one"> Option Two </label><br>
+            <input type="radio" id="three" name="RadioButton" value = "THREE">
+            <label for="one"> Option Three </label>
+        </form>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
